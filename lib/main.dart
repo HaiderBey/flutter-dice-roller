@@ -27,13 +27,17 @@ class _MyAppState extends State<MyApp> {
             _currentIndex = index;
           });
         },
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.circle),
+            icon: Icon(
+              _currentIndex == 0 ? Icons.circle : Icons.circle_outlined
+            ),
             label: 'Roll Dice 1',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.circle_outlined),
+            icon: Icon(
+              _currentIndex == 1 ? Icons.circle : Icons.circle_outlined
+            ),
             label: 'Roll Dice 2',
           ),
         ],
@@ -43,7 +47,7 @@ class _MyAppState extends State<MyApp> {
 }
 
 class Sheesh extends StatefulWidget {
-  Sheesh({super.key});
+  const Sheesh({super.key});
 
   @override
   State<Sheesh> createState() => _SheeshState();
@@ -54,13 +58,10 @@ class _SheeshState extends State<Sheesh> {
   int diceNum = 0;
 
   play() {
-    print('button clicked');
-
     setState(() {
       diceNum = Random().nextInt(6) + 1;
       imagePath = "images/dice-$diceNum.png";
     });
-    print(imagePath);
   }
 
   @override
@@ -82,7 +83,7 @@ class _SheeshState extends State<Sheesh> {
 
 
 class Sheesh2 extends StatefulWidget {
-  Sheesh2({super.key});
+  const Sheesh2({super.key});
 
   @override
   State<Sheesh2> createState() => _Sheesh2State();
@@ -93,13 +94,10 @@ class _Sheesh2State extends State<Sheesh2> {
   int diceNum = 0;
 
   play() {
-    print('button clicked');
-
     setState(() {
       diceNum = Random().nextInt(6) + 1;
       imagePath = "images/dice-$diceNum.png";
     });
-    print(imagePath);
   }
 
   @override
@@ -107,7 +105,6 @@ class _Sheesh2State extends State<Sheesh2> {
     return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(imagePath),
             Image.asset(imagePath),
             ElevatedButton(onPressed: play, child: Text('play')),
           ],
